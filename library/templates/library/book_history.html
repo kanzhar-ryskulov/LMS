@@ -1,0 +1,25 @@
+{% extends "library/base.html" %}
+
+{% block title %}История {{ book.number }} - BookTrack{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">История перемещений: {{ book.number }}</h1>
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead><tr><th>Дата</th><th>Откуда</th><th>Куда</th><th>Кто</th><th>Примечание</th></tr></thead>
+        <tbody>
+        {% for movement in movements %}
+            <tr>
+                <td>{{ movement.moved_at|date:"d.m.Y H:i" }}</td>
+                <td>{{ movement.from_location|default:"-" }}</td>
+                <td>{{ movement.to_location }}</td>
+                <td>{{ movement.moved_by|default:"-" }}</td>
+                <td>{{ movement.note|default:"-" }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="5" class="text-center text-body-secondary py-4">Истории пока нет.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

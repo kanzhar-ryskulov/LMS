@@ -1,0 +1,15 @@
+.env
+*.pyc
+__pycache__/
+db.sqlite3
+/media/*
+!/media/covers/
+!/media/qrcodes/
+!/media/ebooks/
+!/media/covers/.gitkeep
+!/media/qrcodes/.gitkeep
+!/media/ebooks/.gitkeep
+/staticfiles/
+.venv/
+venv/
+.pytest_cache/

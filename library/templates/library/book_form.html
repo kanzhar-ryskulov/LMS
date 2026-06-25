@@ -1,0 +1,28 @@
+{% extends "library/base.html" %}
+
+{% block title %}{% if object %}Редактировать{% else %}Добавить{% endif %} книгу - BookTrack{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">{% if object %}Редактировать книгу{% else %}Добавить книгу{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="card">
+    {% csrf_token %}
+    <div class="card-body">
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="row g-3">
+            {% for field in form %}
+                <div class="col-md-6">
+                    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors }}</div>{% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="card-footer d-flex gap-2 justify-content-end">
+        <a class="btn btn-outline-secondary" href="{% if object %}{{ object.get_absolute_url }}{% else %}{% url 'library:book_list' %}{% endif %}">Отмена</a>
+        <button class="btn btn-primary" type="submit">Сохранить</button>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "library/base.html" %}
+
+{% block title %}Печать QR - BookTrack{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 no-print">
+    <h1 class="h3 mb-0">Печать QR-кодов</h1>
+    <button class="btn btn-primary" onclick="window.print()">Печать</button>
+</div>
+<div class="qr-grid">
+    {% for book in books %}
+        <div class="qr-label">
+            <img src="{{ book.qr_code.url }}" alt="QR {{ book.number }}">
+            <div class="fw-semibold">{{ book.number }}</div>
+            <div class="small text-truncate">{{ book.title }}</div>
+        </div>
+    {% empty %}
+        <p class="text-body-secondary">QR-коды пока не созданы.</p>
+    {% endfor %}
+</div>
+{% endblock %}

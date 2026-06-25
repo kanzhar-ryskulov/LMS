@@ -1,0 +1,49 @@
+{% extends "library/base.html" %}
+
+{% block title %}Дашборд - BookTrack{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Домашняя библиотека</h1>
+        <p class="text-body-secondary mb-0">Краткая сводка по книгам, категориям и локациям.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'library:book_add' %}">Добавить книгу</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="card stat-card"><div class="card-body"><div class="text-body-secondary">Всего</div><div class="fs-3 fw-semibold">{{ total_books }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card"><div class="card-body"><div class="text-body-secondary">В наличии</div><div class="fs-3 fw-semibold">{{ available_books }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card"><div class="card-body"><div class="text-body-secondary">Выданы</div><div class="fs-3 fw-semibold">{{ checked_out_books }}</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card"><div class="card-body"><div class="text-body-secondary">Потеряны</div><div class="fs-3 fw-semibold">{{ lost_books }}</div></div></div></div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <h2 class="h5">Категории</h2>
+        <div class="list-group">
+            {% for category in categories %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <span>{{ category.prefix }} - {{ category.name }}</span>
+                    <span class="badge text-bg-secondary">{{ category.total }}</span>
+                </div>
+            {% empty %}
+                <div class="list-group-item text-body-secondary">Категории ещё не добавлены.</div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <h2 class="h5">Локации</h2>
+        <div class="list-group">
+            {% for location in locations %}
+                <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="{% url 'library:location_detail' location.pk %}">
+                    <span>{{ location.name }}</span>
+                    <span class="badge text-bg-secondary">{{ location.total }}</span>
+                </a>
+            {% empty %}
+                <div class="list-group-item text-body-secondary">Локации ещё не добавлены.</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

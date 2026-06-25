@@ -1,0 +1,59 @@
+.stat-card {
+    border-radius: 8px;
+}
+
+.book-cover,
+.book-cover-placeholder {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+.qr-preview {
+    width: 180px;
+    max-width: 100%;
+}
+
+.status-available {
+    background: #198754;
+}
+
+.status-checked_out {
+    background: #ffc107;
+    color: #212529;
+}
+
+.status-lost {
+    background: #dc3545;
+}
+
+.qr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+}
+
+.qr-label {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    break-inside: avoid;
+}
+
+.qr-label img {
+    width: 110px;
+    height: 110px;
+}
+
+@media print {
+    .navbar,
+    .no-print {
+        display: none !important;
+    }
+
+    main.container {
+        max-width: none;
+        padding: 0 !important;
+    }
+}

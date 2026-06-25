@@ -1,0 +1,13 @@
+{% extends "library/base.html" %}
+
+{% block title %}Удалить книгу - BookTrack{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Удалить книгу</h1>
+<div class="alert alert-danger">Вы уверены, что хотите удалить книгу "{{ object }}"?</div>
+<form method="post">
+    {% csrf_token %}
+    <a class="btn btn-outline-secondary" href="{{ object.get_absolute_url }}">Отмена</a>
+    <button class="btn btn-danger" type="submit">Удалить</button>
+</form>
+{% endblock %}

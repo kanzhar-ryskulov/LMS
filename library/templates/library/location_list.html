@@ -1,0 +1,17 @@
+{% extends "library/base.html" %}
+
+{% block title %}Локации - BookTrack{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-4">Локации</h1>
+<div class="list-group">
+    {% for location in locations %}
+        <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="{% url 'library:location_detail' location.pk %}">
+            <span><strong>{{ location.name }}</strong>{% if location.address %}<span class="text-body-secondary">, {{ location.address }}</span>{% endif %}</span>
+            <span class="badge text-bg-secondary">{{ location.total }}</span>
+        </a>
+    {% empty %}
+        <div class="list-group-item text-body-secondary">Локации ещё не добавлены.</div>
+    {% endfor %}
+</div>
+{% endblock %}

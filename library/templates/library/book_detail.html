@@ -1,0 +1,72 @@
+{% extends "library/base.html" %}
+
+{% block title %}{{ book.title }} - BookTrack{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <div class="text-body-secondary">{{ book.number }}</div>
+        <h1 class="h3 mb-1">{{ book.title }}</h1>
+        <div class="text-body-secondary">{{ book.author|default:"Автор не указан" }}</div>
+    </div>
+    {% if user.is_authenticated %}
+        <div class="btn-group">
+            <a class="btn btn-outline-secondary" href="{% url 'library:book_history' book.pk %}">История</a>
+            <a class="btn btn-outline-primary" href="{% url 'library:book_edit' book.pk %}">Редактировать</a>
+            <a class="btn btn-outline-danger" href="{% url 'library:book_delete' book.pk %}">Удалить</a>
+        </div>
+    {% endif %}
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4 col-lg-3">
+        {% if book.cover %}
+            <img class="img-fluid rounded border book-cover" src="{{ book.cover.url }}" alt="{{ book.title }}">
+        {% else %}
+            <div class="book-cover-placeholder rounded border d-flex align-items-center justify-content-center text-body-secondary">Нет обложки</div>
+        {% endif %}
+        {% if user.is_authenticated and book.qr_code %}
+            <img class="img-fluid border rounded mt-3 qr-preview" src="{{ book.qr_code.url }}" alt="QR {{ book.number }}">
+            <a class="btn btn-outline-dark w-100 mt-2" href="{% url 'library:book_qr' book.pk %}">Скачать QR</a>
+        {% endif %}
+    </div>
+    <div class="col-md-8 col-lg-9">
+        <div class="card mb-3">
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Статус</dt><dd class="col-sm-8"><span class="badge status-{{ book.status }}">{{ book.get_status_display }}</span></dd>
+                    {% if book.status == book.Status.CHECKED_OUT %}
+                        <dt class="col-sm-4">Кто взял</dt><dd class="col-sm-8">{{ book.checked_out_to|default:"Не указано" }}</dd>
+                        <dt class="col-sm-4">Дата выдачи</dt><dd class="col-sm-8">{{ book.checked_out_at|date:"d.m.Y"|default:"-" }}</dd>
+                    {% endif %}
+                    <dt class="col-sm-4">Локация</dt><dd class="col-sm-8">{{ book.current_location }}</dd>
+                    <dt class="col-sm-4">Категория</dt><dd class="col-sm-8">{{ book.category }}</dd>
+                    <dt class="col-sm-4">Год</dt><dd class="col-sm-8">{{ book.year|default:"-" }}</dd>
+                    <dt class="col-sm-4">Издательство</dt><dd class="col-sm-8">{{ book.publisher|default:"-" }}</dd>
+                    <dt class="col-sm-4">Язык</dt><dd class="col-sm-8">{{ book.language|default:"-" }}</dd>
+                    <dt class="col-sm-4">Страниц</dt><dd class="col-sm-8">{{ book.pages|default:"-" }}</dd>
+                    <dt class="col-sm-4">ISBN</dt><dd class="col-sm-8">{{ book.isbn|default:"-" }}</dd>
+                    {% if book.file %}<dt class="col-sm-4">Файл</dt><dd class="col-sm-8"><a href="{{ book.file.url }}">Открыть</a></dd>{% endif %}
+                </dl>
+            </div>
+        </div>
+
+        {% if user.is_authenticated %}
+            <div class="d-flex flex-wrap gap-2">
+                {% if book.status == book.Status.CHECKED_OUT %}
+                    <form method="post" action="{% url 'library:book_return' book.pk %}">
+                        {% csrf_token %}
+                        <button class="btn btn-success" type="submit">Возвращена</button>
+                    </form>
+                {% else %}
+                    <form method="post" action="{% url 'library:book_checkout' book.pk %}" class="d-flex flex-wrap gap-2">
+                        {% csrf_token %}
+                        <input class="form-control" name="checked_out_to" placeholder="Кто взял" value="{{ book.checked_out_to }}">
+                        <button class="btn btn-warning text-nowrap" type="submit">Взята</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
